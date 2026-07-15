@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model InstallationRequest {
+  id              Int      @id @default(autoincrement())
+  referenceNumber String   @unique
+  fullName        String
+  mobileNumber    String
+  email           String
+  birthDate       DateTime
+  validIdType     String
+
+  province        String
+  city            String
+  barangay        String
+  street          String
+
+  selectedPlan    String
+
+  status          String   @default("Pending")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model TroubleTicket {
+  id              Int      @id @default(autoincrement())
+  referenceNumber String   @unique
+
+  accountNumber   String
+  accountName     String
+  mobileNumber    String
+  email           String
+
+  issueType       String
+  description     String
+
+  status          String   @default("Pending")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  username  String   @unique
+  password  String
+  role      String   @default("Admin")
+  createdAt DateTime @default(now())
+}
+
+model Technician {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  username  String   @unique
+  password  String
+  status    String   @default("Available")
+  createdAt DateTime @default(now())
+}
