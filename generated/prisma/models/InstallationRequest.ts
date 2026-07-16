@@ -28,10 +28,12 @@ export type AggregateInstallationRequest = {
 
 export type InstallationRequestAvgAggregateOutputType = {
   id: number | null
+  technicianId: number | null
 }
 
 export type InstallationRequestSumAggregateOutputType = {
   id: number | null
+  technicianId: number | null
 }
 
 export type InstallationRequestMinAggregateOutputType = {
@@ -48,6 +50,9 @@ export type InstallationRequestMinAggregateOutputType = {
   street: string | null
   selectedPlan: string | null
   status: string | null
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +71,9 @@ export type InstallationRequestMaxAggregateOutputType = {
   street: string | null
   selectedPlan: string | null
   status: string | null
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,6 +92,9 @@ export type InstallationRequestCountAggregateOutputType = {
   street: number
   selectedPlan: number
   status: number
+  technicianId: number
+  scheduledAt: number
+  adminRemarks: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -92,10 +103,12 @@ export type InstallationRequestCountAggregateOutputType = {
 
 export type InstallationRequestAvgAggregateInputType = {
   id?: true
+  technicianId?: true
 }
 
 export type InstallationRequestSumAggregateInputType = {
   id?: true
+  technicianId?: true
 }
 
 export type InstallationRequestMinAggregateInputType = {
@@ -112,6 +125,9 @@ export type InstallationRequestMinAggregateInputType = {
   street?: true
   selectedPlan?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +146,9 @@ export type InstallationRequestMaxAggregateInputType = {
   street?: true
   selectedPlan?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,6 +167,9 @@ export type InstallationRequestCountAggregateInputType = {
   street?: true
   selectedPlan?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -253,6 +275,9 @@ export type InstallationRequestGroupByOutputType = {
   street: string
   selectedPlan: string
   status: string
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date
   updatedAt: Date
   _count: InstallationRequestCountAggregateOutputType | null
@@ -294,8 +319,12 @@ export type InstallationRequestWhereInput = {
   street?: Prisma.StringFilter<"InstallationRequest"> | string
   selectedPlan?: Prisma.StringFilter<"InstallationRequest"> | string
   status?: Prisma.StringFilter<"InstallationRequest"> | string
+  technicianId?: Prisma.IntNullableFilter<"InstallationRequest"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"InstallationRequest"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"InstallationRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
+  technician?: Prisma.XOR<Prisma.TechnicianNullableScalarRelationFilter, Prisma.TechnicianWhereInput> | null
 }
 
 export type InstallationRequestOrderByWithRelationInput = {
@@ -312,8 +341,12 @@ export type InstallationRequestOrderByWithRelationInput = {
   street?: Prisma.SortOrder
   selectedPlan?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  technician?: Prisma.TechnicianOrderByWithRelationInput
   _relevance?: Prisma.InstallationRequestOrderByRelevanceInput
 }
 
@@ -334,8 +367,12 @@ export type InstallationRequestWhereUniqueInput = Prisma.AtLeast<{
   street?: Prisma.StringFilter<"InstallationRequest"> | string
   selectedPlan?: Prisma.StringFilter<"InstallationRequest"> | string
   status?: Prisma.StringFilter<"InstallationRequest"> | string
+  technicianId?: Prisma.IntNullableFilter<"InstallationRequest"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"InstallationRequest"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"InstallationRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
+  technician?: Prisma.XOR<Prisma.TechnicianNullableScalarRelationFilter, Prisma.TechnicianWhereInput> | null
 }, "id" | "referenceNumber">
 
 export type InstallationRequestOrderByWithAggregationInput = {
@@ -352,6 +389,9 @@ export type InstallationRequestOrderByWithAggregationInput = {
   street?: Prisma.SortOrder
   selectedPlan?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InstallationRequestCountOrderByAggregateInput
@@ -378,6 +418,9 @@ export type InstallationRequestScalarWhereWithAggregatesInput = {
   street?: Prisma.StringWithAggregatesFilter<"InstallationRequest"> | string
   selectedPlan?: Prisma.StringWithAggregatesFilter<"InstallationRequest"> | string
   status?: Prisma.StringWithAggregatesFilter<"InstallationRequest"> | string
+  technicianId?: Prisma.IntNullableWithAggregatesFilter<"InstallationRequest"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"InstallationRequest"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableWithAggregatesFilter<"InstallationRequest"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InstallationRequest"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"InstallationRequest"> | Date | string
 }
@@ -395,8 +438,11 @@ export type InstallationRequestCreateInput = {
   street: string
   selectedPlan: string
   status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  technician?: Prisma.TechnicianCreateNestedOneWithoutInstallationRequestsInput
 }
 
 export type InstallationRequestUncheckedCreateInput = {
@@ -413,6 +459,9 @@ export type InstallationRequestUncheckedCreateInput = {
   street: string
   selectedPlan: string
   status?: string
+  technicianId?: number | null
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -430,8 +479,11 @@ export type InstallationRequestUpdateInput = {
   street?: Prisma.StringFieldUpdateOperationsInput | string
   selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technician?: Prisma.TechnicianUpdateOneWithoutInstallationRequestsNestedInput
 }
 
 export type InstallationRequestUncheckedUpdateInput = {
@@ -448,6 +500,9 @@ export type InstallationRequestUncheckedUpdateInput = {
   street?: Prisma.StringFieldUpdateOperationsInput | string
   selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -466,6 +521,9 @@ export type InstallationRequestCreateManyInput = {
   street: string
   selectedPlan: string
   status?: string
+  technicianId?: number | null
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -483,6 +541,8 @@ export type InstallationRequestUpdateManyMutationInput = {
   street?: Prisma.StringFieldUpdateOperationsInput | string
   selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -501,6 +561,9 @@ export type InstallationRequestUncheckedUpdateManyInput = {
   street?: Prisma.StringFieldUpdateOperationsInput | string
   selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -525,12 +588,16 @@ export type InstallationRequestCountOrderByAggregateInput = {
   street?: Prisma.SortOrder
   selectedPlan?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type InstallationRequestAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
 }
 
 export type InstallationRequestMaxOrderByAggregateInput = {
@@ -547,6 +614,9 @@ export type InstallationRequestMaxOrderByAggregateInput = {
   street?: Prisma.SortOrder
   selectedPlan?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -565,12 +635,26 @@ export type InstallationRequestMinOrderByAggregateInput = {
   street?: Prisma.SortOrder
   selectedPlan?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type InstallationRequestSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+}
+
+export type InstallationRequestListRelationFilter = {
+  every?: Prisma.InstallationRequestWhereInput
+  some?: Prisma.InstallationRequestWhereInput
+  none?: Prisma.InstallationRequestWhereInput
+}
+
+export type InstallationRequestOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -581,12 +665,238 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type InstallationRequestCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput> | Prisma.InstallationRequestCreateWithoutTechnicianInput[] | Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput | Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.InstallationRequestCreateManyTechnicianInputEnvelope
+  connect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+}
+
+export type InstallationRequestUncheckedCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput> | Prisma.InstallationRequestCreateWithoutTechnicianInput[] | Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput | Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.InstallationRequestCreateManyTechnicianInputEnvelope
+  connect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+}
+
+export type InstallationRequestUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput> | Prisma.InstallationRequestCreateWithoutTechnicianInput[] | Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput | Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.InstallationRequestUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.InstallationRequestUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.InstallationRequestCreateManyTechnicianInputEnvelope
+  set?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  disconnect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  delete?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  connect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  update?: Prisma.InstallationRequestUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.InstallationRequestUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.InstallationRequestUpdateManyWithWhereWithoutTechnicianInput | Prisma.InstallationRequestUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.InstallationRequestScalarWhereInput | Prisma.InstallationRequestScalarWhereInput[]
+}
+
+export type InstallationRequestUncheckedUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput> | Prisma.InstallationRequestCreateWithoutTechnicianInput[] | Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput | Prisma.InstallationRequestCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.InstallationRequestUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.InstallationRequestUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.InstallationRequestCreateManyTechnicianInputEnvelope
+  set?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  disconnect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  delete?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  connect?: Prisma.InstallationRequestWhereUniqueInput | Prisma.InstallationRequestWhereUniqueInput[]
+  update?: Prisma.InstallationRequestUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.InstallationRequestUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.InstallationRequestUpdateManyWithWhereWithoutTechnicianInput | Prisma.InstallationRequestUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.InstallationRequestScalarWhereInput | Prisma.InstallationRequestScalarWhereInput[]
+}
+
+export type InstallationRequestCreateWithoutTechnicianInput = {
+  referenceNumber: string
+  fullName: string
+  mobileNumber: string
+  email: string
+  birthDate: Date | string
+  validIdType: string
+  province: string
+  city: string
+  barangay: string
+  street: string
+  selectedPlan: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InstallationRequestUncheckedCreateWithoutTechnicianInput = {
+  id?: number
+  referenceNumber: string
+  fullName: string
+  mobileNumber: string
+  email: string
+  birthDate: Date | string
+  validIdType: string
+  province: string
+  city: string
+  barangay: string
+  street: string
+  selectedPlan: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InstallationRequestCreateOrConnectWithoutTechnicianInput = {
+  where: Prisma.InstallationRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput>
+}
+
+export type InstallationRequestCreateManyTechnicianInputEnvelope = {
+  data: Prisma.InstallationRequestCreateManyTechnicianInput | Prisma.InstallationRequestCreateManyTechnicianInput[]
+  skipDuplicates?: boolean
+}
+
+export type InstallationRequestUpsertWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.InstallationRequestWhereUniqueInput
+  update: Prisma.XOR<Prisma.InstallationRequestUpdateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedUpdateWithoutTechnicianInput>
+  create: Prisma.XOR<Prisma.InstallationRequestCreateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedCreateWithoutTechnicianInput>
+}
+
+export type InstallationRequestUpdateWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.InstallationRequestWhereUniqueInput
+  data: Prisma.XOR<Prisma.InstallationRequestUpdateWithoutTechnicianInput, Prisma.InstallationRequestUncheckedUpdateWithoutTechnicianInput>
+}
+
+export type InstallationRequestUpdateManyWithWhereWithoutTechnicianInput = {
+  where: Prisma.InstallationRequestScalarWhereInput
+  data: Prisma.XOR<Prisma.InstallationRequestUpdateManyMutationInput, Prisma.InstallationRequestUncheckedUpdateManyWithoutTechnicianInput>
+}
+
+export type InstallationRequestScalarWhereInput = {
+  AND?: Prisma.InstallationRequestScalarWhereInput | Prisma.InstallationRequestScalarWhereInput[]
+  OR?: Prisma.InstallationRequestScalarWhereInput[]
+  NOT?: Prisma.InstallationRequestScalarWhereInput | Prisma.InstallationRequestScalarWhereInput[]
+  id?: Prisma.IntFilter<"InstallationRequest"> | number
+  referenceNumber?: Prisma.StringFilter<"InstallationRequest"> | string
+  fullName?: Prisma.StringFilter<"InstallationRequest"> | string
+  mobileNumber?: Prisma.StringFilter<"InstallationRequest"> | string
+  email?: Prisma.StringFilter<"InstallationRequest"> | string
+  birthDate?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
+  validIdType?: Prisma.StringFilter<"InstallationRequest"> | string
+  province?: Prisma.StringFilter<"InstallationRequest"> | string
+  city?: Prisma.StringFilter<"InstallationRequest"> | string
+  barangay?: Prisma.StringFilter<"InstallationRequest"> | string
+  street?: Prisma.StringFilter<"InstallationRequest"> | string
+  selectedPlan?: Prisma.StringFilter<"InstallationRequest"> | string
+  status?: Prisma.StringFilter<"InstallationRequest"> | string
+  technicianId?: Prisma.IntNullableFilter<"InstallationRequest"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"InstallationRequest"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"InstallationRequest"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"InstallationRequest"> | Date | string
+}
+
+export type InstallationRequestCreateManyTechnicianInput = {
+  id?: number
+  referenceNumber: string
+  fullName: string
+  mobileNumber: string
+  email: string
+  birthDate: Date | string
+  validIdType: string
+  province: string
+  city: string
+  barangay: string
+  street: string
+  selectedPlan: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type InstallationRequestUpdateWithoutTechnicianInput = {
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validIdType?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  barangay?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InstallationRequestUncheckedUpdateWithoutTechnicianInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validIdType?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  barangay?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InstallationRequestUncheckedUpdateManyWithoutTechnicianInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validIdType?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  barangay?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  selectedPlan?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -605,8 +915,12 @@ export type InstallationRequestSelect<ExtArgs extends runtime.Types.Extensions.I
   street?: boolean
   selectedPlan?: boolean
   status?: boolean
+  technicianId?: boolean
+  scheduledAt?: boolean
+  adminRemarks?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  technician?: boolean | Prisma.InstallationRequest$technicianArgs<ExtArgs>
 }, ExtArgs["result"]["installationRequest"]>
 
 
@@ -625,15 +939,23 @@ export type InstallationRequestSelectScalar = {
   street?: boolean
   selectedPlan?: boolean
   status?: boolean
+  technicianId?: boolean
+  scheduledAt?: boolean
+  adminRemarks?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InstallationRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "referenceNumber" | "fullName" | "mobileNumber" | "email" | "birthDate" | "validIdType" | "province" | "city" | "barangay" | "street" | "selectedPlan" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["installationRequest"]>
+export type InstallationRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "referenceNumber" | "fullName" | "mobileNumber" | "email" | "birthDate" | "validIdType" | "province" | "city" | "barangay" | "street" | "selectedPlan" | "status" | "technicianId" | "scheduledAt" | "adminRemarks" | "createdAt" | "updatedAt", ExtArgs["result"]["installationRequest"]>
+export type InstallationRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  technician?: boolean | Prisma.InstallationRequest$technicianArgs<ExtArgs>
+}
 
 export type $InstallationRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "InstallationRequest"
-  objects: {}
+  objects: {
+    technician: Prisma.$TechnicianPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     referenceNumber: string
@@ -648,6 +970,9 @@ export type $InstallationRequestPayload<ExtArgs extends runtime.Types.Extensions
     street: string
     selectedPlan: string
     status: string
+    technicianId: number | null
+    scheduledAt: Date | null
+    adminRemarks: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["installationRequest"]>
@@ -990,6 +1315,7 @@ readonly fields: InstallationRequestFieldRefs;
  */
 export interface Prisma__InstallationRequestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  technician<T extends Prisma.InstallationRequest$technicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstallationRequest$technicianArgs<ExtArgs>>): Prisma.Prisma__TechnicianClient<runtime.Types.Result.GetResult<Prisma.$TechnicianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1032,6 +1358,9 @@ export interface InstallationRequestFieldRefs {
   readonly street: Prisma.FieldRef<"InstallationRequest", 'String'>
   readonly selectedPlan: Prisma.FieldRef<"InstallationRequest", 'String'>
   readonly status: Prisma.FieldRef<"InstallationRequest", 'String'>
+  readonly technicianId: Prisma.FieldRef<"InstallationRequest", 'Int'>
+  readonly scheduledAt: Prisma.FieldRef<"InstallationRequest", 'DateTime'>
+  readonly adminRemarks: Prisma.FieldRef<"InstallationRequest", 'String'>
   readonly createdAt: Prisma.FieldRef<"InstallationRequest", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"InstallationRequest", 'DateTime'>
 }
@@ -1051,6 +1380,10 @@ export type InstallationRequestFindUniqueArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * Filter, which InstallationRequest to fetch.
    */
   where: Prisma.InstallationRequestWhereUniqueInput
@@ -1069,6 +1402,10 @@ export type InstallationRequestFindUniqueOrThrowArgs<ExtArgs extends runtime.Typ
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * Filter, which InstallationRequest to fetch.
    */
   where: Prisma.InstallationRequestWhereUniqueInput
@@ -1086,6 +1423,10 @@ export type InstallationRequestFindFirstArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the InstallationRequest
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
   /**
    * Filter, which InstallationRequest to fetch.
    */
@@ -1135,6 +1476,10 @@ export type InstallationRequestFindFirstOrThrowArgs<ExtArgs extends runtime.Type
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * Filter, which InstallationRequest to fetch.
    */
   where?: Prisma.InstallationRequestWhereInput
@@ -1182,6 +1527,10 @@ export type InstallationRequestFindManyArgs<ExtArgs extends runtime.Types.Extens
    * Omit specific fields from the InstallationRequest
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
   /**
    * Filter, which InstallationRequests to fetch.
    */
@@ -1231,6 +1580,10 @@ export type InstallationRequestCreateArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * The data needed to create a InstallationRequest.
    */
   data: Prisma.XOR<Prisma.InstallationRequestCreateInput, Prisma.InstallationRequestUncheckedCreateInput>
@@ -1259,6 +1612,10 @@ export type InstallationRequestUpdateArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the InstallationRequest
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
   /**
    * The data needed to update a InstallationRequest.
    */
@@ -1300,6 +1657,10 @@ export type InstallationRequestUpsertArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * The filter to search for the InstallationRequest to update in case it exists.
    */
   where: Prisma.InstallationRequestWhereUniqueInput
@@ -1326,6 +1687,10 @@ export type InstallationRequestDeleteArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  /**
    * Filter which InstallationRequest to delete.
    */
   where: Prisma.InstallationRequestWhereUniqueInput
@@ -1346,6 +1711,25 @@ export type InstallationRequestDeleteManyArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
+ * InstallationRequest.technician
+ */
+export type InstallationRequest$technicianArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Technician
+   */
+  select?: Prisma.TechnicianSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Technician
+   */
+  omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  where?: Prisma.TechnicianWhereInput
+}
+
+/**
  * InstallationRequest without action
  */
 export type InstallationRequestDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1357,4 +1741,8 @@ export type InstallationRequestDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Omit specific fields from the InstallationRequest
    */
   omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
 }

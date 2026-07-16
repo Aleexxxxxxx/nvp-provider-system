@@ -3,20 +3,34 @@
 import Link from "next/link";
 import {
   ArrowLeft,
+  CalendarClock,
   CalendarDays,
   CheckCircle2,
   CircleDot,
   Clock3,
   FileSearch,
   LoaderCircle,
+  Mail,
   MapPin,
+  MessageSquareText,
+  Phone,
   Router,
   Search,
+  ShieldCheck,
   UserRound,
   Wifi,
+  Wrench,
 } from "lucide-react";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import "@/styles/tracking.css";
+
+type Technician = {
+  id: number;
+  fullName: string;
+  mobileNumber: string;
+  email: string | null;
+  status: string;
+};
 
 type TrackingResult = {
   type: "installation" | "trouble";
@@ -29,6 +43,9 @@ type TrackingResult = {
   description?: string;
   status: string;
   address: string;
+  technician?: Technician | null;
+  scheduledAt?: string | null;
+  adminRemarks?: string | null;
   createdAt: string;
   updatedAt?: string;
 };
@@ -47,40 +64,65 @@ const installationSteps = [
   "Completed",
 ];
 
+const troubleSteps = [
+  "Ticket Submitted",
+  "Under Review",
+  "Technician Assigned",
+  "Repair In Progress",
+  "Resolved",
+];
+
 function getCurrentStep(status: string) {
   const normalized = status.trim().toLowerCase();
 
   if (
-    normalized === "completed" ||
-    normalized === "installed" ||
-    normalized === "installation completed"
+    ["completed", "installed", "installation completed", "resolved"].includes(
+      normalized
+    )
   ) {
     return 5;
   }
 
   if (
-    normalized === "scheduled" ||
-    normalized === "installation scheduled"
+    [
+      "scheduled",
+      "installation scheduled",
+      "repair in progress",
+      "in progress",
+    ].includes(normalized)
   ) {
     return 4;
   }
 
-  if (
-    normalized === "technician assigned" ||
-    normalized === "assigned"
-  ) {
+  if (["technician assigned", "assigned"].includes(normalized)) {
     return 3;
   }
 
   if (
-    normalized === "under review" ||
-    normalized === "verified" ||
-    normalized === "approved"
+    ["under review", "verified", "approved", "reviewing"].includes(normalized)
   ) {
     return 2;
   }
 
   return 1;
+}
+
+function formatLongDate(value: string) {
+  return new Date(value).toLocaleDateString("en-PH", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function formatSchedule(value: string) {
+  return new Date(value).toLocaleString("en-PH", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 export default function TrackingPage() {
@@ -120,13 +162,7 @@ export default function TrackingPage() {
       };
 
       if (responseText) {
-        try {
-          data = JSON.parse(responseText) as TrackingApiResponse;
-        } catch {
-          throw new Error(
-            `Invalid server response (${response.status}). Check the terminal.`
-          );
-        }
+        data = JSON.parse(responseText) as TrackingApiResponse;
       }
 
       if (!response.ok || !data.success || !data.request) {
@@ -170,6 +206,12 @@ export default function TrackingPage() {
 
   const currentStep = result ? getCurrentStep(result.status) : 1;
 
+  const timelineSteps = useMemo(() => {
+    if (!result) return installationSteps;
+
+    return result.type === "trouble" ? troubleSteps : installationSteps;
+  }, [result]);
+
   return (
     <main className="tracking-page">
       <div className="tracking-orb tracking-orb-one" />
@@ -189,8 +231,8 @@ export default function TrackingPage() {
             <h1>Track your NVP request.</h1>
 
             <p>
-              Enter your installation reference number to view its current
-              status and request details.
+              Enter your installation or trouble-ticket reference number to
+              view live progress, technician details, schedule, and remarks.
             </p>
 
             <form className="tracking-search" onSubmit={handleSearch}>
@@ -263,15 +305,19 @@ export default function TrackingPage() {
             <div className="tracking-summary-grid">
               <article className="tracking-summary-card glass">
                 <span className="tracking-card-icon red">
-                  <Router size={22} />
+                  {result.type === "trouble" ? (
+                    <Wrench size={22} />
+                  ) : (
+                    <Router size={22} />
+                  )}
                 </span>
 
                 <small>Request type</small>
                 <strong>
-  {result.type === "trouble"
-    ? "Trouble Ticket"
-    : "Installation Request"}
-</strong>
+                  {result.type === "trouble"
+                    ? "Trouble Ticket"
+                    : "Installation Request"}
+                </strong>
               </article>
 
               <article className="tracking-summary-card glass">
@@ -289,13 +335,7 @@ export default function TrackingPage() {
                 </span>
 
                 <small>Date submitted</small>
-                <strong>
-                  {new Date(result.createdAt).toLocaleDateString("en-PH", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </strong>
+                <strong>{formatLongDate(result.createdAt)}</strong>
               </article>
             </div>
 
@@ -324,17 +364,21 @@ export default function TrackingPage() {
                   </div>
 
                   <div>
-                    <span>Selected plan</span>
+                    <span>
+                      {result.type === "trouble" ? "Issue type" : "Selected plan"}
+                    </span>
                     <strong>
-  {result.type === "trouble"
-    ? result.issueType
-    : result.selectedPlan}
-</strong>
+                      {result.type === "trouble"
+                        ? result.issueType || "Not provided"
+                        : result.selectedPlan || "Not provided"}
+                    </strong>
                   </div>
 
                   <div>
                     <span>Service address</span>
-                    <strong>{result.address}</strong>
+                    <strong>
+                      {result.address || "Address not available for this request"}
+                    </strong>
                   </div>
                 </div>
               </section>
@@ -352,7 +396,7 @@ export default function TrackingPage() {
                 </div>
 
                 <div className="tracking-timeline">
-                  {installationSteps.map((step, index) => {
+                  {timelineSteps.map((step, index) => {
                     const stepNumber = index + 1;
                     const completed = stepNumber < currentStep;
                     const active = stepNumber === currentStep;
@@ -389,6 +433,88 @@ export default function TrackingPage() {
               </section>
             </div>
 
+            <div className="tracking-service-grid">
+              <section className="tracking-service-card glass">
+                <div className="tracking-service-card-head">
+                  <span className="tracking-service-icon blue">
+                    <UserRound size={22} />
+                  </span>
+
+                  <div>
+                    <span>Assigned technician</span>
+                    <h2>
+                      {result.technician?.fullName || "Not assigned yet"}
+                    </h2>
+                  </div>
+                </div>
+
+                {result.technician ? (
+                  <div className="tracking-service-details">
+                    <div>
+                      <Phone size={17} />
+                      <span>{result.technician.mobileNumber}</span>
+                    </div>
+
+                    <div>
+                      <Mail size={17} />
+                      <span>
+                        {result.technician.email || "No email provided"}
+                      </span>
+                    </div>
+
+                    <div>
+                      <ShieldCheck size={17} />
+                      <span>{result.technician.status}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="tracking-service-empty">
+                    A technician will appear here after assignment.
+                  </p>
+                )}
+              </section>
+
+              <section className="tracking-service-card glass">
+                <div className="tracking-service-card-head">
+                  <span className="tracking-service-icon violet">
+                    <CalendarClock size={22} />
+                  </span>
+
+                  <div>
+                    <span>Scheduled service</span>
+                    <h2>
+                      {result.scheduledAt
+                        ? formatSchedule(result.scheduledAt)
+                        : "Schedule not set"}
+                    </h2>
+                  </div>
+                </div>
+
+                <p className="tracking-service-empty">
+                  Please keep your contact line available for schedule
+                  confirmation.
+                </p>
+              </section>
+
+              <section className="tracking-service-card glass">
+                <div className="tracking-service-card-head">
+                  <span className="tracking-service-icon amber">
+                    <MessageSquareText size={22} />
+                  </span>
+
+                  <div>
+                    <span>Admin remarks</span>
+                    <h2>{result.adminRemarks || "No remarks yet"}</h2>
+                  </div>
+                </div>
+
+                <p className="tracking-service-empty">
+                  Important instructions from the NVP operations team appear
+                  here.
+                </p>
+              </section>
+            </div>
+
             <section className="tracking-next-card glass">
               <div className="tracking-next-icon">
                 <MapPin size={24} />
@@ -398,14 +524,14 @@ export default function TrackingPage() {
                 <span>What happens next?</span>
                 <h2>
                   {currentStep === 1
-                    ? "Our team will review your application and verify service availability."
+                    ? "Our team will review your request and verify the submitted details."
                     : currentStep === 2
                       ? "Once approved, a technician will be assigned to your request."
                       : currentStep === 3
-                        ? "The assigned technician will coordinate your installation schedule."
+                        ? "Your assigned technician will coordinate the confirmed service schedule."
                         : currentStep === 4
-                          ? "Please prepare for the confirmed installation date."
-                          : "Your installation request has been completed."}
+                          ? "Please prepare for the scheduled service visit."
+                          : "Your request has been completed."}
                 </h2>
               </div>
 

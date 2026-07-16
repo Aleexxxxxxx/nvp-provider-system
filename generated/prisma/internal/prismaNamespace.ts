@@ -724,6 +724,9 @@ export const InstallationRequestScalarFieldEnum = {
   street: 'street',
   selectedPlan: 'selectedPlan',
   status: 'status',
+  technicianId: 'technicianId',
+  scheduledAt: 'scheduledAt',
+  adminRemarks: 'adminRemarks',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -741,6 +744,9 @@ export const TroubleTicketScalarFieldEnum = {
   issueType: 'issueType',
   description: 'description',
   status: 'status',
+  technicianId: 'technicianId',
+  scheduledAt: 'scheduledAt',
+  adminRemarks: 'adminRemarks',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -765,8 +771,11 @@ export const TechnicianScalarFieldEnum = {
   fullName: 'fullName',
   username: 'username',
   password: 'password',
+  mobileNumber: 'mobileNumber',
+  email: 'email',
   status: 'status',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type TechnicianScalarFieldEnum = (typeof TechnicianScalarFieldEnum)[keyof typeof TechnicianScalarFieldEnum]
@@ -780,6 +789,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const InstallationRequestOrderByRelevanceFieldEnum = {
   referenceNumber: 'referenceNumber',
   fullName: 'fullName',
@@ -791,7 +808,8 @@ export const InstallationRequestOrderByRelevanceFieldEnum = {
   barangay: 'barangay',
   street: 'street',
   selectedPlan: 'selectedPlan',
-  status: 'status'
+  status: 'status',
+  adminRemarks: 'adminRemarks'
 } as const
 
 export type InstallationRequestOrderByRelevanceFieldEnum = (typeof InstallationRequestOrderByRelevanceFieldEnum)[keyof typeof InstallationRequestOrderByRelevanceFieldEnum]
@@ -805,7 +823,8 @@ export const TroubleTicketOrderByRelevanceFieldEnum = {
   email: 'email',
   issueType: 'issueType',
   description: 'description',
-  status: 'status'
+  status: 'status',
+  adminRemarks: 'adminRemarks'
 } as const
 
 export type TroubleTicketOrderByRelevanceFieldEnum = (typeof TroubleTicketOrderByRelevanceFieldEnum)[keyof typeof TroubleTicketOrderByRelevanceFieldEnum]
@@ -825,6 +844,8 @@ export const TechnicianOrderByRelevanceFieldEnum = {
   fullName: 'fullName',
   username: 'username',
   password: 'password',
+  mobileNumber: 'mobileNumber',
+  email: 'email',
   status: 'status'
 } as const
 

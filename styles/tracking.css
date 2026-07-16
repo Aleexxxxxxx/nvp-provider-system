@@ -6,7 +6,130 @@
   --tracking-blue: #087cff;
   --tracking-purple: #7656f5;
 }
+.tracking-service-card.glass {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
 
+.tracking-service-grid {
+  width: 100%;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tracking-service-card {
+  min-width: 0;
+  min-height: 220px;
+  padding: 22px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.tracking-service-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.tracking-service-card-head > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.tracking-service-card-head > div > span {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.tracking-service-card-head h2 {
+  margin: 6px 0 0;
+  color: #0f172a;
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tracking-service-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.13);
+}
+
+.tracking-service-icon.blue {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.tracking-service-icon.violet {
+  background: linear-gradient(135deg, #7c3aed, #a21caf);
+}
+
+.tracking-service-icon.amber {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+}
+
+.tracking-service-details {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.tracking-service-details > div {
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #475569;
+  background: rgba(248, 250, 252, 0.88);
+  font-size: 12px;
+}
+
+.tracking-service-details svg {
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.tracking-service-details span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tracking-service-empty {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 13px;
+  color: #64748b;
+  background: rgba(248, 250, 252, 0.78);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+@media (max-width: 950px) {
+  .tracking-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-service-card {
+    min-height: auto;
+  }
+}
 .tracking-page {
   position: relative;
   min-height: 100vh;

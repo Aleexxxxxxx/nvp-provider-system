@@ -8,41 +8,52 @@ datasource db {
 }
 
 model InstallationRequest {
-  id              Int      @id @default(autoincrement())
-  referenceNumber String   @unique
-  fullName        String
-  mobileNumber    String
-  email           String
-  birthDate       DateTime
-  validIdType     String
+  id              Int    @id @default(autoincrement())
+  referenceNumber String @unique
 
-  province        String
-  city            String
-  barangay        String
-  street          String
+  fullName     String
+  mobileNumber String
+  email        String
+  birthDate    DateTime
+  validIdType  String
 
-  selectedPlan    String
+  province String
+  city     String
+  barangay String
+  street   String
 
-  status          String   @default("Pending")
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  selectedPlan String
+
+  status       String      @default("Pending")
+  technicianId Int?
+  technician   Technician? @relation(fields: [technicianId], references: [id])
+  scheduledAt  DateTime?
+  adminRemarks String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model TroubleTicket {
-  id              Int      @id @default(autoincrement())
-  referenceNumber String   @unique
+  id              Int    @id @default(autoincrement())
+  referenceNumber String @unique
 
-  accountNumber   String
-  accountName     String
-  mobileNumber    String
-  email           String
+  accountNumber String
+  accountName   String
+  mobileNumber  String
+  email         String
 
-  issueType       String
-  description     String
+  issueType   String
+  description String
 
-  status          String   @default("Pending")
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  status       String      @default("Pending")
+  technicianId Int?
+  technician   Technician? @relation(fields: [technicianId], references: [id])
+  scheduledAt  DateTime?
+  adminRemarks String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Admin {
@@ -55,10 +66,16 @@ model Admin {
 }
 
 model Technician {
-  id        Int      @id @default(autoincrement())
-  fullName  String
-  username  String   @unique
-  password  String
-  status    String   @default("Available")
-  createdAt DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  fullName     String
+  username     String   @unique
+  password     String
+  mobileNumber String
+  email        String?
+  status       String   @default("Available")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  installationRequests InstallationRequest[]
+  troubleTickets       TroubleTicket[]
 }

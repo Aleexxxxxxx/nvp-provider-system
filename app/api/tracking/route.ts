@@ -26,6 +26,17 @@ export async function GET(request: Request) {
           where: {
             referenceNumber,
           },
+          include: {
+            technician: {
+              select: {
+                id: true,
+                fullName: true,
+                mobileNumber: true,
+                email: true,
+                status: true,
+              },
+            },
+          },
         });
 
       if (!installationRequest) {
@@ -56,6 +67,9 @@ export async function GET(request: Request) {
           ]
             .filter(Boolean)
             .join(", "),
+          technician: installationRequest.technician,
+          scheduledAt: installationRequest.scheduledAt,
+          adminRemarks: installationRequest.adminRemarks,
           createdAt: installationRequest.createdAt,
           updatedAt: installationRequest.updatedAt,
         },
@@ -66,6 +80,17 @@ export async function GET(request: Request) {
       const troubleTicket = await prisma.troubleTicket.findUnique({
         where: {
           referenceNumber,
+        },
+        include: {
+          technician: {
+            select: {
+              id: true,
+              fullName: true,
+              mobileNumber: true,
+              email: true,
+              status: true,
+            },
+          },
         },
       });
 
@@ -91,6 +116,9 @@ export async function GET(request: Request) {
           description: troubleTicket.description,
           status: troubleTicket.status,
           address: "",
+          technician: troubleTicket.technician,
+          scheduledAt: troubleTicket.scheduledAt,
+          adminRemarks: troubleTicket.adminRemarks,
           createdAt: troubleTicket.createdAt,
           updatedAt: troubleTicket.updatedAt,
         },

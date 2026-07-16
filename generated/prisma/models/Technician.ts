@@ -39,8 +39,11 @@ export type TechnicianMinAggregateOutputType = {
   fullName: string | null
   username: string | null
   password: string | null
+  mobileNumber: string | null
+  email: string | null
   status: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type TechnicianMaxAggregateOutputType = {
@@ -48,8 +51,11 @@ export type TechnicianMaxAggregateOutputType = {
   fullName: string | null
   username: string | null
   password: string | null
+  mobileNumber: string | null
+  email: string | null
   status: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type TechnicianCountAggregateOutputType = {
@@ -57,8 +63,11 @@ export type TechnicianCountAggregateOutputType = {
   fullName: number
   username: number
   password: number
+  mobileNumber: number
+  email: number
   status: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -76,8 +85,11 @@ export type TechnicianMinAggregateInputType = {
   fullName?: true
   username?: true
   password?: true
+  mobileNumber?: true
+  email?: true
   status?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type TechnicianMaxAggregateInputType = {
@@ -85,8 +97,11 @@ export type TechnicianMaxAggregateInputType = {
   fullName?: true
   username?: true
   password?: true
+  mobileNumber?: true
+  email?: true
   status?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type TechnicianCountAggregateInputType = {
@@ -94,8 +109,11 @@ export type TechnicianCountAggregateInputType = {
   fullName?: true
   username?: true
   password?: true
+  mobileNumber?: true
+  email?: true
   status?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -190,8 +208,11 @@ export type TechnicianGroupByOutputType = {
   fullName: string
   username: string
   password: string
+  mobileNumber: string
+  email: string | null
   status: string
   createdAt: Date
+  updatedAt: Date
   _count: TechnicianCountAggregateOutputType | null
   _avg: TechnicianAvgAggregateOutputType | null
   _sum: TechnicianSumAggregateOutputType | null
@@ -222,8 +243,13 @@ export type TechnicianWhereInput = {
   fullName?: Prisma.StringFilter<"Technician"> | string
   username?: Prisma.StringFilter<"Technician"> | string
   password?: Prisma.StringFilter<"Technician"> | string
+  mobileNumber?: Prisma.StringFilter<"Technician"> | string
+  email?: Prisma.StringNullableFilter<"Technician"> | string | null
   status?: Prisma.StringFilter<"Technician"> | string
   createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+  installationRequests?: Prisma.InstallationRequestListRelationFilter
+  troubleTickets?: Prisma.TroubleTicketListRelationFilter
 }
 
 export type TechnicianOrderByWithRelationInput = {
@@ -231,8 +257,13 @@ export type TechnicianOrderByWithRelationInput = {
   fullName?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  mobileNumber?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  installationRequests?: Prisma.InstallationRequestOrderByRelationAggregateInput
+  troubleTickets?: Prisma.TroubleTicketOrderByRelationAggregateInput
   _relevance?: Prisma.TechnicianOrderByRelevanceInput
 }
 
@@ -244,8 +275,13 @@ export type TechnicianWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TechnicianWhereInput | Prisma.TechnicianWhereInput[]
   fullName?: Prisma.StringFilter<"Technician"> | string
   password?: Prisma.StringFilter<"Technician"> | string
+  mobileNumber?: Prisma.StringFilter<"Technician"> | string
+  email?: Prisma.StringNullableFilter<"Technician"> | string | null
   status?: Prisma.StringFilter<"Technician"> | string
   createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+  installationRequests?: Prisma.InstallationRequestListRelationFilter
+  troubleTickets?: Prisma.TroubleTicketListRelationFilter
 }, "id" | "username">
 
 export type TechnicianOrderByWithAggregationInput = {
@@ -253,8 +289,11 @@ export type TechnicianOrderByWithAggregationInput = {
   fullName?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  mobileNumber?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.TechnicianCountOrderByAggregateInput
   _avg?: Prisma.TechnicianAvgOrderByAggregateInput
   _max?: Prisma.TechnicianMaxOrderByAggregateInput
@@ -270,16 +309,24 @@ export type TechnicianScalarWhereWithAggregatesInput = {
   fullName?: Prisma.StringWithAggregatesFilter<"Technician"> | string
   username?: Prisma.StringWithAggregatesFilter<"Technician"> | string
   password?: Prisma.StringWithAggregatesFilter<"Technician"> | string
+  mobileNumber?: Prisma.StringWithAggregatesFilter<"Technician"> | string
+  email?: Prisma.StringNullableWithAggregatesFilter<"Technician"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Technician"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Technician"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Technician"> | Date | string
 }
 
 export type TechnicianCreateInput = {
   fullName: string
   username: string
   password: string
+  mobileNumber: string
+  email?: string | null
   status?: string
   createdAt?: Date | string
+  updatedAt?: Date | string
+  installationRequests?: Prisma.InstallationRequestCreateNestedManyWithoutTechnicianInput
+  troubleTickets?: Prisma.TroubleTicketCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianUncheckedCreateInput = {
@@ -287,16 +334,26 @@ export type TechnicianUncheckedCreateInput = {
   fullName: string
   username: string
   password: string
+  mobileNumber: string
+  email?: string | null
   status?: string
   createdAt?: Date | string
+  updatedAt?: Date | string
+  installationRequests?: Prisma.InstallationRequestUncheckedCreateNestedManyWithoutTechnicianInput
+  troubleTickets?: Prisma.TroubleTicketUncheckedCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  installationRequests?: Prisma.InstallationRequestUpdateManyWithoutTechnicianNestedInput
+  troubleTickets?: Prisma.TroubleTicketUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianUncheckedUpdateInput = {
@@ -304,8 +361,13 @@ export type TechnicianUncheckedUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  installationRequests?: Prisma.InstallationRequestUncheckedUpdateManyWithoutTechnicianNestedInput
+  troubleTickets?: Prisma.TroubleTicketUncheckedUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianCreateManyInput = {
@@ -313,16 +375,22 @@ export type TechnicianCreateManyInput = {
   fullName: string
   username: string
   password: string
+  mobileNumber: string
+  email?: string | null
   status?: string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type TechnicianUpdateManyMutationInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TechnicianUncheckedUpdateManyInput = {
@@ -330,8 +398,16 @@ export type TechnicianUncheckedUpdateManyInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TechnicianNullableScalarRelationFilter = {
+  is?: Prisma.TechnicianWhereInput | null
+  isNot?: Prisma.TechnicianWhereInput | null
 }
 
 export type TechnicianOrderByRelevanceInput = {
@@ -345,8 +421,11 @@ export type TechnicianCountOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  mobileNumber?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type TechnicianAvgOrderByAggregateInput = {
@@ -358,8 +437,11 @@ export type TechnicianMaxOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  mobileNumber?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type TechnicianMinOrderByAggregateInput = {
@@ -367,14 +449,219 @@ export type TechnicianMinOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   username?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  mobileNumber?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type TechnicianSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type TechnicianCreateNestedOneWithoutInstallationRequestsInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedCreateWithoutInstallationRequestsInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutInstallationRequestsInput
+  connect?: Prisma.TechnicianWhereUniqueInput
+}
+
+export type TechnicianUpdateOneWithoutInstallationRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedCreateWithoutInstallationRequestsInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutInstallationRequestsInput
+  upsert?: Prisma.TechnicianUpsertWithoutInstallationRequestsInput
+  disconnect?: Prisma.TechnicianWhereInput | boolean
+  delete?: Prisma.TechnicianWhereInput | boolean
+  connect?: Prisma.TechnicianWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TechnicianUpdateToOneWithWhereWithoutInstallationRequestsInput, Prisma.TechnicianUpdateWithoutInstallationRequestsInput>, Prisma.TechnicianUncheckedUpdateWithoutInstallationRequestsInput>
+}
+
+export type TechnicianCreateNestedOneWithoutTroubleTicketsInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedCreateWithoutTroubleTicketsInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutTroubleTicketsInput
+  connect?: Prisma.TechnicianWhereUniqueInput
+}
+
+export type TechnicianUpdateOneWithoutTroubleTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedCreateWithoutTroubleTicketsInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutTroubleTicketsInput
+  upsert?: Prisma.TechnicianUpsertWithoutTroubleTicketsInput
+  disconnect?: Prisma.TechnicianWhereInput | boolean
+  delete?: Prisma.TechnicianWhereInput | boolean
+  connect?: Prisma.TechnicianWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TechnicianUpdateToOneWithWhereWithoutTroubleTicketsInput, Prisma.TechnicianUpdateWithoutTroubleTicketsInput>, Prisma.TechnicianUncheckedUpdateWithoutTroubleTicketsInput>
+}
+
+export type TechnicianCreateWithoutInstallationRequestsInput = {
+  fullName: string
+  username: string
+  password: string
+  mobileNumber: string
+  email?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  troubleTickets?: Prisma.TroubleTicketCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianUncheckedCreateWithoutInstallationRequestsInput = {
+  id?: number
+  fullName: string
+  username: string
+  password: string
+  mobileNumber: string
+  email?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  troubleTickets?: Prisma.TroubleTicketUncheckedCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianCreateOrConnectWithoutInstallationRequestsInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedCreateWithoutInstallationRequestsInput>
+}
+
+export type TechnicianUpsertWithoutInstallationRequestsInput = {
+  update: Prisma.XOR<Prisma.TechnicianUpdateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedUpdateWithoutInstallationRequestsInput>
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedCreateWithoutInstallationRequestsInput>
+  where?: Prisma.TechnicianWhereInput
+}
+
+export type TechnicianUpdateToOneWithWhereWithoutInstallationRequestsInput = {
+  where?: Prisma.TechnicianWhereInput
+  data: Prisma.XOR<Prisma.TechnicianUpdateWithoutInstallationRequestsInput, Prisma.TechnicianUncheckedUpdateWithoutInstallationRequestsInput>
+}
+
+export type TechnicianUpdateWithoutInstallationRequestsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  troubleTickets?: Prisma.TroubleTicketUpdateManyWithoutTechnicianNestedInput
+}
+
+export type TechnicianUncheckedUpdateWithoutInstallationRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  troubleTickets?: Prisma.TroubleTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+}
+
+export type TechnicianCreateWithoutTroubleTicketsInput = {
+  fullName: string
+  username: string
+  password: string
+  mobileNumber: string
+  email?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  installationRequests?: Prisma.InstallationRequestCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianUncheckedCreateWithoutTroubleTicketsInput = {
+  id?: number
+  fullName: string
+  username: string
+  password: string
+  mobileNumber: string
+  email?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  installationRequests?: Prisma.InstallationRequestUncheckedCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianCreateOrConnectWithoutTroubleTicketsInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedCreateWithoutTroubleTicketsInput>
+}
+
+export type TechnicianUpsertWithoutTroubleTicketsInput = {
+  update: Prisma.XOR<Prisma.TechnicianUpdateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedUpdateWithoutTroubleTicketsInput>
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedCreateWithoutTroubleTicketsInput>
+  where?: Prisma.TechnicianWhereInput
+}
+
+export type TechnicianUpdateToOneWithWhereWithoutTroubleTicketsInput = {
+  where?: Prisma.TechnicianWhereInput
+  data: Prisma.XOR<Prisma.TechnicianUpdateWithoutTroubleTicketsInput, Prisma.TechnicianUncheckedUpdateWithoutTroubleTicketsInput>
+}
+
+export type TechnicianUpdateWithoutTroubleTicketsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  installationRequests?: Prisma.InstallationRequestUpdateManyWithoutTechnicianNestedInput
+}
+
+export type TechnicianUncheckedUpdateWithoutTroubleTicketsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  installationRequests?: Prisma.InstallationRequestUncheckedUpdateManyWithoutTechnicianNestedInput
+}
+
+
+/**
+ * Count Type TechnicianCountOutputType
+ */
+
+export type TechnicianCountOutputType = {
+  installationRequests: number
+  troubleTickets: number
+}
+
+export type TechnicianCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  installationRequests?: boolean | TechnicianCountOutputTypeCountInstallationRequestsArgs
+  troubleTickets?: boolean | TechnicianCountOutputTypeCountTroubleTicketsArgs
+}
+
+/**
+ * TechnicianCountOutputType without action
+ */
+export type TechnicianCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicianCountOutputType
+   */
+  select?: Prisma.TechnicianCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TechnicianCountOutputType without action
+ */
+export type TechnicianCountOutputTypeCountInstallationRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InstallationRequestWhereInput
+}
+
+/**
+ * TechnicianCountOutputType without action
+ */
+export type TechnicianCountOutputTypeCountTroubleTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TroubleTicketWhereInput
+}
 
 
 export type TechnicianSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -382,8 +669,14 @@ export type TechnicianSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   fullName?: boolean
   username?: boolean
   password?: boolean
+  mobileNumber?: boolean
+  email?: boolean
   status?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  installationRequests?: boolean | Prisma.Technician$installationRequestsArgs<ExtArgs>
+  troubleTickets?: boolean | Prisma.Technician$troubleTicketsArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technician"]>
 
 
@@ -393,22 +686,36 @@ export type TechnicianSelectScalar = {
   fullName?: boolean
   username?: boolean
   password?: boolean
+  mobileNumber?: boolean
+  email?: boolean
   status?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type TechnicianOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "username" | "password" | "status" | "createdAt", ExtArgs["result"]["technician"]>
+export type TechnicianOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "username" | "password" | "mobileNumber" | "email" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["technician"]>
+export type TechnicianInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  installationRequests?: boolean | Prisma.Technician$installationRequestsArgs<ExtArgs>
+  troubleTickets?: boolean | Prisma.Technician$troubleTicketsArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $TechnicianPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Technician"
-  objects: {}
+  objects: {
+    installationRequests: Prisma.$InstallationRequestPayload<ExtArgs>[]
+    troubleTickets: Prisma.$TroubleTicketPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     fullName: string
     username: string
     password: string
+    mobileNumber: string
+    email: string | null
     status: string
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["technician"]>
   composites: {}
 }
@@ -749,6 +1056,8 @@ readonly fields: TechnicianFieldRefs;
  */
 export interface Prisma__TechnicianClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  installationRequests<T extends Prisma.Technician$installationRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Technician$installationRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InstallationRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  troubleTickets<T extends Prisma.Technician$troubleTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Technician$troubleTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TroubleTicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -782,8 +1091,11 @@ export interface TechnicianFieldRefs {
   readonly fullName: Prisma.FieldRef<"Technician", 'String'>
   readonly username: Prisma.FieldRef<"Technician", 'String'>
   readonly password: Prisma.FieldRef<"Technician", 'String'>
+  readonly mobileNumber: Prisma.FieldRef<"Technician", 'String'>
+  readonly email: Prisma.FieldRef<"Technician", 'String'>
   readonly status: Prisma.FieldRef<"Technician", 'String'>
   readonly createdAt: Prisma.FieldRef<"Technician", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Technician", 'DateTime'>
 }
     
 
@@ -800,6 +1112,10 @@ export type TechnicianFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Technician
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
   /**
    * Filter, which Technician to fetch.
    */
@@ -819,6 +1135,10 @@ export type TechnicianFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  /**
    * Filter, which Technician to fetch.
    */
   where: Prisma.TechnicianWhereUniqueInput
@@ -836,6 +1156,10 @@ export type TechnicianFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Technician
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
   /**
    * Filter, which Technician to fetch.
    */
@@ -885,6 +1209,10 @@ export type TechnicianFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  /**
    * Filter, which Technician to fetch.
    */
   where?: Prisma.TechnicianWhereInput
@@ -932,6 +1260,10 @@ export type TechnicianFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Technician
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
   /**
    * Filter, which Technicians to fetch.
    */
@@ -981,6 +1313,10 @@ export type TechnicianCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  /**
    * The data needed to create a Technician.
    */
   data: Prisma.XOR<Prisma.TechnicianCreateInput, Prisma.TechnicianUncheckedCreateInput>
@@ -1009,6 +1345,10 @@ export type TechnicianUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Technician
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
   /**
    * The data needed to update a Technician.
    */
@@ -1050,6 +1390,10 @@ export type TechnicianUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  /**
    * The filter to search for the Technician to update in case it exists.
    */
   where: Prisma.TechnicianWhereUniqueInput
@@ -1076,6 +1420,10 @@ export type TechnicianDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  /**
    * Filter which Technician to delete.
    */
   where: Prisma.TechnicianWhereUniqueInput
@@ -1096,6 +1444,54 @@ export type TechnicianDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Technician.installationRequests
+ */
+export type Technician$installationRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstallationRequest
+   */
+  select?: Prisma.InstallationRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstallationRequest
+   */
+  omit?: Prisma.InstallationRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstallationRequestInclude<ExtArgs> | null
+  where?: Prisma.InstallationRequestWhereInput
+  orderBy?: Prisma.InstallationRequestOrderByWithRelationInput | Prisma.InstallationRequestOrderByWithRelationInput[]
+  cursor?: Prisma.InstallationRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InstallationRequestScalarFieldEnum | Prisma.InstallationRequestScalarFieldEnum[]
+}
+
+/**
+ * Technician.troubleTickets
+ */
+export type Technician$troubleTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TroubleTicket
+   */
+  select?: Prisma.TroubleTicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TroubleTicket
+   */
+  omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  where?: Prisma.TroubleTicketWhereInput
+  orderBy?: Prisma.TroubleTicketOrderByWithRelationInput | Prisma.TroubleTicketOrderByWithRelationInput[]
+  cursor?: Prisma.TroubleTicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TroubleTicketScalarFieldEnum | Prisma.TroubleTicketScalarFieldEnum[]
+}
+
+/**
  * Technician without action
  */
 export type TechnicianDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1107,4 +1503,8 @@ export type TechnicianDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Technician
    */
   omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
 }

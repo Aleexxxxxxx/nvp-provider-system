@@ -28,10 +28,12 @@ export type AggregateTroubleTicket = {
 
 export type TroubleTicketAvgAggregateOutputType = {
   id: number | null
+  technicianId: number | null
 }
 
 export type TroubleTicketSumAggregateOutputType = {
   id: number | null
+  technicianId: number | null
 }
 
 export type TroubleTicketMinAggregateOutputType = {
@@ -44,6 +46,9 @@ export type TroubleTicketMinAggregateOutputType = {
   issueType: string | null
   description: string | null
   status: string | null
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +63,9 @@ export type TroubleTicketMaxAggregateOutputType = {
   issueType: string | null
   description: string | null
   status: string | null
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +80,9 @@ export type TroubleTicketCountAggregateOutputType = {
   issueType: number
   description: number
   status: number
+  technicianId: number
+  scheduledAt: number
+  adminRemarks: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,10 +91,12 @@ export type TroubleTicketCountAggregateOutputType = {
 
 export type TroubleTicketAvgAggregateInputType = {
   id?: true
+  technicianId?: true
 }
 
 export type TroubleTicketSumAggregateInputType = {
   id?: true
+  technicianId?: true
 }
 
 export type TroubleTicketMinAggregateInputType = {
@@ -96,6 +109,9 @@ export type TroubleTicketMinAggregateInputType = {
   issueType?: true
   description?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +126,9 @@ export type TroubleTicketMaxAggregateInputType = {
   issueType?: true
   description?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +143,9 @@ export type TroubleTicketCountAggregateInputType = {
   issueType?: true
   description?: true
   status?: true
+  technicianId?: true
+  scheduledAt?: true
+  adminRemarks?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +247,9 @@ export type TroubleTicketGroupByOutputType = {
   issueType: string
   description: string
   status: string
+  technicianId: number | null
+  scheduledAt: Date | null
+  adminRemarks: string | null
   createdAt: Date
   updatedAt: Date
   _count: TroubleTicketCountAggregateOutputType | null
@@ -262,8 +287,12 @@ export type TroubleTicketWhereInput = {
   issueType?: Prisma.StringFilter<"TroubleTicket"> | string
   description?: Prisma.StringFilter<"TroubleTicket"> | string
   status?: Prisma.StringFilter<"TroubleTicket"> | string
+  technicianId?: Prisma.IntNullableFilter<"TroubleTicket"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"TroubleTicket"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"TroubleTicket"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
+  technician?: Prisma.XOR<Prisma.TechnicianNullableScalarRelationFilter, Prisma.TechnicianWhereInput> | null
 }
 
 export type TroubleTicketOrderByWithRelationInput = {
@@ -276,8 +305,12 @@ export type TroubleTicketOrderByWithRelationInput = {
   issueType?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  technician?: Prisma.TechnicianOrderByWithRelationInput
   _relevance?: Prisma.TroubleTicketOrderByRelevanceInput
 }
 
@@ -294,8 +327,12 @@ export type TroubleTicketWhereUniqueInput = Prisma.AtLeast<{
   issueType?: Prisma.StringFilter<"TroubleTicket"> | string
   description?: Prisma.StringFilter<"TroubleTicket"> | string
   status?: Prisma.StringFilter<"TroubleTicket"> | string
+  technicianId?: Prisma.IntNullableFilter<"TroubleTicket"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"TroubleTicket"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"TroubleTicket"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
+  technician?: Prisma.XOR<Prisma.TechnicianNullableScalarRelationFilter, Prisma.TechnicianWhereInput> | null
 }, "id" | "referenceNumber">
 
 export type TroubleTicketOrderByWithAggregationInput = {
@@ -308,6 +345,9 @@ export type TroubleTicketOrderByWithAggregationInput = {
   issueType?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TroubleTicketCountOrderByAggregateInput
@@ -330,6 +370,9 @@ export type TroubleTicketScalarWhereWithAggregatesInput = {
   issueType?: Prisma.StringWithAggregatesFilter<"TroubleTicket"> | string
   description?: Prisma.StringWithAggregatesFilter<"TroubleTicket"> | string
   status?: Prisma.StringWithAggregatesFilter<"TroubleTicket"> | string
+  technicianId?: Prisma.IntNullableWithAggregatesFilter<"TroubleTicket"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TroubleTicket"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableWithAggregatesFilter<"TroubleTicket"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TroubleTicket"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TroubleTicket"> | Date | string
 }
@@ -343,8 +386,11 @@ export type TroubleTicketCreateInput = {
   issueType: string
   description: string
   status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  technician?: Prisma.TechnicianCreateNestedOneWithoutTroubleTicketsInput
 }
 
 export type TroubleTicketUncheckedCreateInput = {
@@ -357,6 +403,9 @@ export type TroubleTicketUncheckedCreateInput = {
   issueType: string
   description: string
   status?: string
+  technicianId?: number | null
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -370,8 +419,11 @@ export type TroubleTicketUpdateInput = {
   issueType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technician?: Prisma.TechnicianUpdateOneWithoutTroubleTicketsNestedInput
 }
 
 export type TroubleTicketUncheckedUpdateInput = {
@@ -384,6 +436,9 @@ export type TroubleTicketUncheckedUpdateInput = {
   issueType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -398,6 +453,9 @@ export type TroubleTicketCreateManyInput = {
   issueType: string
   description: string
   status?: string
+  technicianId?: number | null
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -411,6 +469,8 @@ export type TroubleTicketUpdateManyMutationInput = {
   issueType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -425,6 +485,9 @@ export type TroubleTicketUncheckedUpdateManyInput = {
   issueType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -445,12 +508,16 @@ export type TroubleTicketCountOrderByAggregateInput = {
   issueType?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TroubleTicketAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
 }
 
 export type TroubleTicketMaxOrderByAggregateInput = {
@@ -463,6 +530,9 @@ export type TroubleTicketMaxOrderByAggregateInput = {
   issueType?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -477,12 +547,208 @@ export type TroubleTicketMinOrderByAggregateInput = {
   issueType?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  adminRemarks?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TroubleTicketSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  technicianId?: Prisma.SortOrder
+}
+
+export type TroubleTicketListRelationFilter = {
+  every?: Prisma.TroubleTicketWhereInput
+  some?: Prisma.TroubleTicketWhereInput
+  none?: Prisma.TroubleTicketWhereInput
+}
+
+export type TroubleTicketOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type TroubleTicketCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput> | Prisma.TroubleTicketCreateWithoutTechnicianInput[] | Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput | Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.TroubleTicketCreateManyTechnicianInputEnvelope
+  connect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+}
+
+export type TroubleTicketUncheckedCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput> | Prisma.TroubleTicketCreateWithoutTechnicianInput[] | Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput | Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.TroubleTicketCreateManyTechnicianInputEnvelope
+  connect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+}
+
+export type TroubleTicketUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput> | Prisma.TroubleTicketCreateWithoutTechnicianInput[] | Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput | Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.TroubleTicketUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.TroubleTicketUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.TroubleTicketCreateManyTechnicianInputEnvelope
+  set?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  disconnect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  delete?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  connect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  update?: Prisma.TroubleTicketUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.TroubleTicketUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.TroubleTicketUpdateManyWithWhereWithoutTechnicianInput | Prisma.TroubleTicketUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.TroubleTicketScalarWhereInput | Prisma.TroubleTicketScalarWhereInput[]
+}
+
+export type TroubleTicketUncheckedUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput> | Prisma.TroubleTicketCreateWithoutTechnicianInput[] | Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput | Prisma.TroubleTicketCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.TroubleTicketUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.TroubleTicketUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.TroubleTicketCreateManyTechnicianInputEnvelope
+  set?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  disconnect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  delete?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  connect?: Prisma.TroubleTicketWhereUniqueInput | Prisma.TroubleTicketWhereUniqueInput[]
+  update?: Prisma.TroubleTicketUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.TroubleTicketUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.TroubleTicketUpdateManyWithWhereWithoutTechnicianInput | Prisma.TroubleTicketUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.TroubleTicketScalarWhereInput | Prisma.TroubleTicketScalarWhereInput[]
+}
+
+export type TroubleTicketCreateWithoutTechnicianInput = {
+  referenceNumber: string
+  accountNumber: string
+  accountName: string
+  mobileNumber: string
+  email: string
+  issueType: string
+  description: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TroubleTicketUncheckedCreateWithoutTechnicianInput = {
+  id?: number
+  referenceNumber: string
+  accountNumber: string
+  accountName: string
+  mobileNumber: string
+  email: string
+  issueType: string
+  description: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TroubleTicketCreateOrConnectWithoutTechnicianInput = {
+  where: Prisma.TroubleTicketWhereUniqueInput
+  create: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput>
+}
+
+export type TroubleTicketCreateManyTechnicianInputEnvelope = {
+  data: Prisma.TroubleTicketCreateManyTechnicianInput | Prisma.TroubleTicketCreateManyTechnicianInput[]
+  skipDuplicates?: boolean
+}
+
+export type TroubleTicketUpsertWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.TroubleTicketWhereUniqueInput
+  update: Prisma.XOR<Prisma.TroubleTicketUpdateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedUpdateWithoutTechnicianInput>
+  create: Prisma.XOR<Prisma.TroubleTicketCreateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedCreateWithoutTechnicianInput>
+}
+
+export type TroubleTicketUpdateWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.TroubleTicketWhereUniqueInput
+  data: Prisma.XOR<Prisma.TroubleTicketUpdateWithoutTechnicianInput, Prisma.TroubleTicketUncheckedUpdateWithoutTechnicianInput>
+}
+
+export type TroubleTicketUpdateManyWithWhereWithoutTechnicianInput = {
+  where: Prisma.TroubleTicketScalarWhereInput
+  data: Prisma.XOR<Prisma.TroubleTicketUpdateManyMutationInput, Prisma.TroubleTicketUncheckedUpdateManyWithoutTechnicianInput>
+}
+
+export type TroubleTicketScalarWhereInput = {
+  AND?: Prisma.TroubleTicketScalarWhereInput | Prisma.TroubleTicketScalarWhereInput[]
+  OR?: Prisma.TroubleTicketScalarWhereInput[]
+  NOT?: Prisma.TroubleTicketScalarWhereInput | Prisma.TroubleTicketScalarWhereInput[]
+  id?: Prisma.IntFilter<"TroubleTicket"> | number
+  referenceNumber?: Prisma.StringFilter<"TroubleTicket"> | string
+  accountNumber?: Prisma.StringFilter<"TroubleTicket"> | string
+  accountName?: Prisma.StringFilter<"TroubleTicket"> | string
+  mobileNumber?: Prisma.StringFilter<"TroubleTicket"> | string
+  email?: Prisma.StringFilter<"TroubleTicket"> | string
+  issueType?: Prisma.StringFilter<"TroubleTicket"> | string
+  description?: Prisma.StringFilter<"TroubleTicket"> | string
+  status?: Prisma.StringFilter<"TroubleTicket"> | string
+  technicianId?: Prisma.IntNullableFilter<"TroubleTicket"> | number | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"TroubleTicket"> | Date | string | null
+  adminRemarks?: Prisma.StringNullableFilter<"TroubleTicket"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"TroubleTicket"> | Date | string
+}
+
+export type TroubleTicketCreateManyTechnicianInput = {
+  id?: number
+  referenceNumber: string
+  accountNumber: string
+  accountName: string
+  mobileNumber: string
+  email: string
+  issueType: string
+  description: string
+  status?: string
+  scheduledAt?: Date | string | null
+  adminRemarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TroubleTicketUpdateWithoutTechnicianInput = {
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  issueType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TroubleTicketUncheckedUpdateWithoutTechnicianInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  issueType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TroubleTicketUncheckedUpdateManyWithoutTechnicianInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  issueType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -497,8 +763,12 @@ export type TroubleTicketSelect<ExtArgs extends runtime.Types.Extensions.Interna
   issueType?: boolean
   description?: boolean
   status?: boolean
+  technicianId?: boolean
+  scheduledAt?: boolean
+  adminRemarks?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  technician?: boolean | Prisma.TroubleTicket$technicianArgs<ExtArgs>
 }, ExtArgs["result"]["troubleTicket"]>
 
 
@@ -513,15 +783,23 @@ export type TroubleTicketSelectScalar = {
   issueType?: boolean
   description?: boolean
   status?: boolean
+  technicianId?: boolean
+  scheduledAt?: boolean
+  adminRemarks?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TroubleTicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "referenceNumber" | "accountNumber" | "accountName" | "mobileNumber" | "email" | "issueType" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["troubleTicket"]>
+export type TroubleTicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "referenceNumber" | "accountNumber" | "accountName" | "mobileNumber" | "email" | "issueType" | "description" | "status" | "technicianId" | "scheduledAt" | "adminRemarks" | "createdAt" | "updatedAt", ExtArgs["result"]["troubleTicket"]>
+export type TroubleTicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  technician?: boolean | Prisma.TroubleTicket$technicianArgs<ExtArgs>
+}
 
 export type $TroubleTicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TroubleTicket"
-  objects: {}
+  objects: {
+    technician: Prisma.$TechnicianPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     referenceNumber: string
@@ -532,6 +810,9 @@ export type $TroubleTicketPayload<ExtArgs extends runtime.Types.Extensions.Inter
     issueType: string
     description: string
     status: string
+    technicianId: number | null
+    scheduledAt: Date | null
+    adminRemarks: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["troubleTicket"]>
@@ -874,6 +1155,7 @@ readonly fields: TroubleTicketFieldRefs;
  */
 export interface Prisma__TroubleTicketClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  technician<T extends Prisma.TroubleTicket$technicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TroubleTicket$technicianArgs<ExtArgs>>): Prisma.Prisma__TechnicianClient<runtime.Types.Result.GetResult<Prisma.$TechnicianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -912,6 +1194,9 @@ export interface TroubleTicketFieldRefs {
   readonly issueType: Prisma.FieldRef<"TroubleTicket", 'String'>
   readonly description: Prisma.FieldRef<"TroubleTicket", 'String'>
   readonly status: Prisma.FieldRef<"TroubleTicket", 'String'>
+  readonly technicianId: Prisma.FieldRef<"TroubleTicket", 'Int'>
+  readonly scheduledAt: Prisma.FieldRef<"TroubleTicket", 'DateTime'>
+  readonly adminRemarks: Prisma.FieldRef<"TroubleTicket", 'String'>
   readonly createdAt: Prisma.FieldRef<"TroubleTicket", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TroubleTicket", 'DateTime'>
 }
@@ -931,6 +1216,10 @@ export type TroubleTicketFindUniqueArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * Filter, which TroubleTicket to fetch.
    */
   where: Prisma.TroubleTicketWhereUniqueInput
@@ -949,6 +1238,10 @@ export type TroubleTicketFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * Filter, which TroubleTicket to fetch.
    */
   where: Prisma.TroubleTicketWhereUniqueInput
@@ -966,6 +1259,10 @@ export type TroubleTicketFindFirstArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the TroubleTicket
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
   /**
    * Filter, which TroubleTicket to fetch.
    */
@@ -1015,6 +1312,10 @@ export type TroubleTicketFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * Filter, which TroubleTicket to fetch.
    */
   where?: Prisma.TroubleTicketWhereInput
@@ -1062,6 +1363,10 @@ export type TroubleTicketFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the TroubleTicket
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
   /**
    * Filter, which TroubleTickets to fetch.
    */
@@ -1111,6 +1416,10 @@ export type TroubleTicketCreateArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * The data needed to create a TroubleTicket.
    */
   data: Prisma.XOR<Prisma.TroubleTicketCreateInput, Prisma.TroubleTicketUncheckedCreateInput>
@@ -1139,6 +1448,10 @@ export type TroubleTicketUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the TroubleTicket
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
   /**
    * The data needed to update a TroubleTicket.
    */
@@ -1180,6 +1493,10 @@ export type TroubleTicketUpsertArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * The filter to search for the TroubleTicket to update in case it exists.
    */
   where: Prisma.TroubleTicketWhereUniqueInput
@@ -1206,6 +1523,10 @@ export type TroubleTicketDeleteArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
+  /**
    * Filter which TroubleTicket to delete.
    */
   where: Prisma.TroubleTicketWhereUniqueInput
@@ -1226,6 +1547,25 @@ export type TroubleTicketDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * TroubleTicket.technician
+ */
+export type TroubleTicket$technicianArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Technician
+   */
+  select?: Prisma.TechnicianSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Technician
+   */
+  omit?: Prisma.TechnicianOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicianInclude<ExtArgs> | null
+  where?: Prisma.TechnicianWhereInput
+}
+
+/**
  * TroubleTicket without action
  */
 export type TroubleTicketDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1237,4 +1577,8 @@ export type TroubleTicketDefaultArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the TroubleTicket
    */
   omit?: Prisma.TroubleTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TroubleTicketInclude<ExtArgs> | null
 }
